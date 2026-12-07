@@ -6,6 +6,7 @@ import {
   SendCommandInAppDeviceAction,
   UserInteractionRequired,
 } from "@ledgerhq/device-management-kit";
+import { Just, Nothing } from "purify-ts";
 import { vi } from "vitest";
 
 import { CasperAppBinder } from "@internal/app-binder/CasperAppBinder";
@@ -149,13 +150,14 @@ describe("CasperAppBinder", () => {
     expect(input.skipOpenApp).toBe(true);
   });
 
-  it("signTransaction task sends a SignTransactionCommand with the given path and transaction", async () => {
+  it("signTransaction task sends the path, then the transaction, and returns the signature", async () => {
     // ARRANGE
     const { binder, executeDeviceAction } = makeBinder();
-    const commandResult = CommandResultFactory({
-      data: { r: "aa", s: "bb", v: 1 },
-    });
-    const sendCommand = vi.fn().mockResolvedValue(commandResult);
+    const signature = { r: "aa", s: "bb", v: 1 };
+    const sendCommand = vi
+      .fn()
+      .mockResolvedValueOnce(CommandResultFactory({ data: Nothing }))
+      .mockResolvedValueOnce(CommandResultFactory({ data: Just(signature) }));
     const internalApi = { sendCommand } as unknown as InternalApi;
     binder.signTransaction({
       derivationPath: DERIVATION_PATH,
@@ -169,13 +171,15 @@ describe("CasperAppBinder", () => {
       );
 
     // ASSERT
-    expect(sendCommand).toHaveBeenCalledTimes(1);
-    expect(sendCommand).toHaveBeenCalledWith(
-      new SignTransactionCommand({
-        derivationPath: DERIVATION_PATH,
-        transaction: TRANSACTION,
-      }),
+    expect(sendCommand).toHaveBeenCalledTimes(2);
+    expect(sendCommand).toHaveBeenNthCalledWith(
+      1,
+      new SignTransactionCommand({ derivationPath: DERIVATION_PATH }),
     );
-    expect(taskResult).toBe(commandResult);
+    expect(sendCommand).toHaveBeenNthCalledWith(
+      2,
+      new SignTransactionCommand({ chunk: TRANSACTION, isLastChunk: true }),
+    );
+    expect(taskResult).toStrictEqual(CommandResultFactory({ data: signature }));
   });
 });
