@@ -24,6 +24,7 @@ import { DmkProvider } from "@/providers/DeviceManagementKitProvider";
 import { LedgerKeyringProtocolProvider } from "@/providers/LedgerKeyringProvider";
 import { SettingsGate } from "@/providers/SettingsGate";
 import { SignerAleoProvider } from "@/providers/SignerAleoProvider";
+import { SignerCasperProvider } from "@/providers/SignerCasperProvider";
 import { SignerCosmosProvider } from "@/providers/SignerCosmosProvider";
 import { SignerEthProvider } from "@/providers/SignerEthProvider";
 import { SignerPolkadotProvider } from "@/providers/SignerPolkadotProvider";
@@ -67,30 +68,32 @@ const ClientRootLayout: React.FC<PropsWithChildren> = ({ children }) => {
             <DmkProvider>
               <LedgerKeyringProtocolProvider>
                 <SignerEthProvider>
-                  <SignerXrpProvider>
-                    <SignerPolkadotProvider>
-                      <SignerZcashProvider>
-                        <SignerAleoProvider>
-                          <SignerCosmosProvider>
-                            <ContactsProvider>
-                              <CalInterceptorProvider>
-                                <GlobalStyle />
-                                <head>
-                                  <link
-                                    rel="shortcut icon"
-                                    href="../favicon.png"
-                                  />
-                                </head>
-                                <body>
-                                  <RootApp>{children}</RootApp>
-                                </body>
-                              </CalInterceptorProvider>
-                            </ContactsProvider>
-                          </SignerCosmosProvider>
-                        </SignerAleoProvider>
-                      </SignerZcashProvider>
-                    </SignerPolkadotProvider>
-                  </SignerXrpProvider>
+                  <SignerCasperProvider>
+                    <SignerXrpProvider>
+                      <SignerPolkadotProvider>
+                        <SignerZcashProvider>
+                          <SignerAleoProvider>
+                            <SignerCosmosProvider>
+                              <ContactsProvider>
+                                <CalInterceptorProvider>
+                                  <GlobalStyle />
+                                  <head>
+                                    <link
+                                      rel="shortcut icon"
+                                      href="../favicon.png"
+                                    />
+                                  </head>
+                                  <body>
+                                    <RootApp>{children}</RootApp>
+                                  </body>
+                                </CalInterceptorProvider>
+                              </ContactsProvider>
+                            </SignerCosmosProvider>
+                          </SignerAleoProvider>
+                        </SignerZcashProvider>
+                      </SignerPolkadotProvider>
+                    </SignerXrpProvider>
+                  </SignerCasperProvider>
                 </SignerEthProvider>
               </LedgerKeyringProtocolProvider>
             </DmkProvider>

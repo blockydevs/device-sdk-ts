@@ -30,6 +30,7 @@ Use these short names in the `--packages` flag. The user may use either aliases 
 | `signer-btc-legacy`       | `@ledgerhq/device-signer-kit-bitcoin-legacy`                   |
 | `signer-sol`              | `@ledgerhq/device-signer-kit-solana`                           |
 | `signer-aleo`             | `@ledgerhq/device-signer-kit-aleo`                             |
+| `signer-casper`           | `@ledgerhq/device-signer-kit-casper`                           |
 | `signer-cosmos`           | `@ledgerhq/device-signer-kit-cosmos`                           |
 | `signer-hyperliquid`      | `@ledgerhq/device-signer-kit-hyperliquid`                      |
 | `signer-concordium`       | `@ledgerhq/device-signer-kit-concordium`                       |

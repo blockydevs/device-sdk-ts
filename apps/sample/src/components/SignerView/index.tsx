@@ -76,6 +76,11 @@ const SUPPORTED_SIGNERS = [
     description: "Access ICP signer functionality",
     icon: <CryptoIcon ledgerId="internet_computer" ticker="ICP" size={size} />,
   },
+  {
+    title: "Casper",
+    description: "Access Casper signer functionality",
+    icon: <CryptoIcon ledgerId="casper" ticker="CASPER" size={size} />,
+  },
 ];
 
 export const SignerView = () => {
