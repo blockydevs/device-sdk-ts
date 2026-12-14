@@ -1131,6 +1131,9 @@ importers:
       '@ledgerhq/device-signer-kit-ethereum':
         specifier: workspace:^
         version: link:../../packages/signer/signer-eth
+      '@ledgerhq/device-signer-kit-hedera':
+        specifier: workspace:^
+        version: link:../../packages/signer/signer-hedera
       '@ledgerhq/device-signer-kit-hyperliquid':
         specifier: workspace:^
         version: link:../../packages/signer/signer-hyperliquid

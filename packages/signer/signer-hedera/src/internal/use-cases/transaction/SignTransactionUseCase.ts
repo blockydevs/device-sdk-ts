@@ -2,10 +2,6 @@ import { inject, injectable } from "inversify";
 
 import { type SignTransactionDAReturnType } from "@api/app-binder/SignTransactionDeviceActionTypes";
 import { type TransactionOptions } from "@api/model/TransactionOptions";
-import {
-  assertValidKeyIndex,
-  assertValidTransactionLength,
-} from "@internal/app-binder/command/utils/apduUtils";
 import { appBinderTypes } from "@internal/app-binder/di/appBinderTypes";
 import { HederaAppBinder } from "@internal/app-binder/HederaAppBinder";
 
@@ -22,8 +18,6 @@ export class SignTransactionUseCase {
     transactionBody: Uint8Array,
     options?: TransactionOptions,
   ): SignTransactionDAReturnType {
-    assertValidKeyIndex(keyIndex);
-    assertValidTransactionLength(transactionBody);
     return this._appBinder.signTransaction({
       keyIndex,
       transactionBody,

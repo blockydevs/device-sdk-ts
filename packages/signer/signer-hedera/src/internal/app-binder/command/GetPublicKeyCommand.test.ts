@@ -5,6 +5,7 @@ import {
   isSuccessCommandResult,
 } from "@ledgerhq/device-management-kit";
 
+import { HederaInvalidInputError } from "@api/model/HederaInvalidInputError";
 import { GetPublicKeyCommand } from "@internal/app-binder/command/GetPublicKeyCommand";
 
 import { HederaAppCommandError } from "./utils/hederaApplicationErrors";
@@ -53,13 +54,16 @@ describe("GetPublicKeyCommand", () => {
       );
     });
 
-    it("should throw on a key index that is not an unsigned 32-bit integer", () => {
+    it("should refuse a key index that is not an unsigned 32-bit integer", () => {
       const command = new GetPublicKeyCommand({
         keyIndex: 0x100000000,
         checkOnDevice: false,
       });
 
-      expect(() => command.getApdu()).toThrow("Invalid Hedera key index");
+      expect(() => command.getApdu()).toThrow(HederaInvalidInputError);
+      expect(() => command.getApdu()).toThrow(
+        expect.objectContaining({ reason: "KEY_INDEX" }),
+      );
     });
   });
 

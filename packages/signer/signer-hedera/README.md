@@ -36,7 +36,12 @@ The Hedera app does not take a BIP32 path. It reads a 4-byte little-endian key i
 ### Transaction size
 
 The transaction body is sent in a single APDU after the key index, so it can be at most 251 bytes.
-Larger bodies are rejected before anything is sent to the device.
+
+### Invalid input
+
+A key index that is not an unsigned 32-bit integer, or a transaction body over 251 bytes, is not sent
+to the device. The device action ends in the `Error` state with a `HederaInvalidInputError`, whose
+`reason` is `KEY_INDEX` or `TRANSACTION_SIZE`.
 
 ## Development
 

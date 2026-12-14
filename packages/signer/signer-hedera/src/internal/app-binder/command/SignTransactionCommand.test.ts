@@ -5,6 +5,7 @@ import {
   isSuccessCommandResult,
 } from "@ledgerhq/device-management-kit";
 
+import { HederaInvalidInputError } from "@api/model/HederaInvalidInputError";
 import { SignTransactionCommand } from "@internal/app-binder/command/SignTransactionCommand";
 
 const TRANSACTION_BODY = Uint8Array.from([0x0a, 0x0b, 0x0c]);
@@ -38,13 +39,41 @@ describe("SignTransactionCommand", () => {
       );
     });
 
-    it("should throw rather than send a truncated APDU when the body does not fit", () => {
+    it("should send the largest body that fits next to the key index", () => {
+      const largest = new SignTransactionCommand({
+        keyIndex: 0,
+        transactionBody: new Uint8Array(251),
+      });
+
+      expect(largest.getApdu().getRawApdu()).toHaveLength(5 + 4 + 251);
+    });
+
+    it("should refuse a body that does not fit in one APDU", () => {
       const oversized = new SignTransactionCommand({
         keyIndex: 0,
         transactionBody: new Uint8Array(252),
       });
 
-      expect(() => oversized.getApdu()).toThrow("Invalid Hedera APDU");
+      expect(() => oversized.getApdu()).toThrow(HederaInvalidInputError);
+      expect(() => oversized.getApdu()).toThrow(
+        expect.objectContaining({
+          reason: "TRANSACTION_SIZE",
+          originalError: new Error(
+            "Hedera transaction is 252 bytes, the device accepts at most 251",
+          ),
+        }),
+      );
+    });
+
+    it("should refuse a key index that is not an unsigned 32-bit integer", () => {
+      const invalidIndex = new SignTransactionCommand({
+        keyIndex: 1.5,
+        transactionBody: TRANSACTION_BODY,
+      });
+
+      expect(() => invalidIndex.getApdu()).toThrow(
+        expect.objectContaining({ reason: "KEY_INDEX" }),
+      );
     });
   });
 

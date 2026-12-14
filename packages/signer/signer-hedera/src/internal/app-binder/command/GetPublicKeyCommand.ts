@@ -19,10 +19,7 @@ import {
   P1,
   P2_DEFAULT,
 } from "@internal/app-binder/command/utils/apduHeaderUtils";
-import {
-  buildApduOrThrow,
-  encodeKeyIndex,
-} from "@internal/app-binder/command/utils/apduUtils";
+import { encodeKeyIndex } from "@internal/app-binder/command/utils/apduUtils";
 
 import {
   HEDERA_APP_ERRORS,
@@ -62,11 +59,9 @@ export class GetPublicKeyCommand
       p1: this.args.checkOnDevice ? P1.CHECK_ON_DEVICE : P1.NO_CHECK,
       p2: P2_DEFAULT,
     };
-    return buildApduOrThrow(
-      new ApduBuilder(getPublicKeyArgs).addBufferToData(
-        encodeKeyIndex(this.args.keyIndex),
-      ),
-    );
+    return new ApduBuilder(getPublicKeyArgs)
+      .addBufferToData(encodeKeyIndex(this.args.keyIndex))
+      .build();
   }
 
   parseResponse(

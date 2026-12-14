@@ -18,6 +18,10 @@ export type {
 } from "@api/app-binder/SignTransactionDeviceActionTypes";
 export type { AppConfig } from "@api/model/AppConfig";
 export type { AppConfigOptions } from "@api/model/AppConfigOptions";
+export {
+  HederaInvalidInputError,
+  type HederaInvalidInputReason,
+} from "@api/model/HederaInvalidInputError";
 export type { PublicKey } from "@api/model/PublicKey";
 export type { PublicKeyOptions } from "@api/model/PublicKeyOptions";
 export type { Signature } from "@api/model/Signature";

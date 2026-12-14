@@ -19,7 +19,6 @@ import {
   P1,
   P2_DEFAULT,
 } from "@internal/app-binder/command/utils/apduHeaderUtils";
-import { buildApduOrThrow } from "@internal/app-binder/command/utils/apduUtils";
 
 import {
   HEDERA_APP_ERRORS,
@@ -43,7 +42,7 @@ export class GetAppConfigCommand
       p1: P1.DEFAULT,
       p2: P2_DEFAULT,
     };
-    return buildApduOrThrow(new ApduBuilder(getConfigArgs));
+    return new ApduBuilder(getConfigArgs).build();
   }
 
   parseResponse(

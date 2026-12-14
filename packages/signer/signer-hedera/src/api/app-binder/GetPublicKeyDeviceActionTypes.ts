@@ -7,6 +7,7 @@ import {
   type UserInteractionRequired,
 } from "@ledgerhq/device-management-kit";
 
+import { type HederaInvalidInputError } from "@api/model/HederaInvalidInputError";
 import { type GetPublicKeyCommandResponse } from "@internal/app-binder/command/GetPublicKeyCommand";
 import { type HederaErrorCodes } from "@internal/app-binder/command/utils/hederaApplicationErrors";
 
@@ -19,7 +20,8 @@ export type GetPublicKeyDAOutput =
 
 export type GetPublicKeyDAError =
   | OpenAppDAError
-  | CommandErrorResult<HederaErrorCodes>["error"];
+  | CommandErrorResult<HederaErrorCodes>["error"]
+  | HederaInvalidInputError;
 
 export type GetPublicKeyDAIntermediateValue =
   SendCommandInAppDAIntermediateValue<GetPublicKeyDAUserInteractionRequired>;

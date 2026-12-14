@@ -72,6 +72,11 @@ const SUPPORTED_SIGNERS = [
     icon: <CryptoIcon ledgerId="ripple" ticker="XRP" size={size} />,
   },
   {
+    title: "Hedera",
+    description: "Access Hedera signer functionality",
+    icon: <CryptoIcon ledgerId="hedera" ticker="HBAR" size={size} />,
+  },
+  {
     title: "ICP",
     description: "Access ICP signer functionality",
     icon: <CryptoIcon ledgerId="internet_computer" ticker="ICP" size={size} />,

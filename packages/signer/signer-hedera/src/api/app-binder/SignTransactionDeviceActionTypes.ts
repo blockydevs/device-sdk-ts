@@ -7,6 +7,7 @@ import {
   type UserInteractionRequired,
 } from "@ledgerhq/device-management-kit";
 
+import { type HederaInvalidInputError } from "@api/model/HederaInvalidInputError";
 import { type SignTransactionCommandResponse } from "@internal/app-binder/command/SignTransactionCommand";
 import { type HederaErrorCodes } from "@internal/app-binder/command/utils/hederaApplicationErrors";
 
@@ -18,7 +19,8 @@ export type SignTransactionDAOutput =
 
 export type SignTransactionDAError =
   | OpenAppDAError
-  | CommandErrorResult<HederaErrorCodes>["error"];
+  | CommandErrorResult<HederaErrorCodes>["error"]
+  | HederaInvalidInputError;
 
 export type SignTransactionDAIntermediateValue =
   SendCommandInAppDAIntermediateValue<SignTransactionDAUserInteractionRequired>;

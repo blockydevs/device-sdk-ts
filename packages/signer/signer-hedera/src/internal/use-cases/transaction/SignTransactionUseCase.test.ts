@@ -45,28 +45,4 @@ describe("SignTransactionUseCase", () => {
       skipOpenApp: true,
     });
   });
-
-  it("should refuse a transaction larger than one APDU without reaching the device", () => {
-    // ARRANGE
-    const signTransactionMock = vi.fn();
-    const useCase = makeUseCase(signTransactionMock);
-
-    // ACT & ASSERT
-    expect(() => useCase.execute(0, new Uint8Array(252))).toThrow(
-      "Hedera transaction is 252 bytes, the device accepts at most 251",
-    );
-    expect(signTransactionMock).not.toHaveBeenCalled();
-  });
-
-  it("should throw on an invalid key index without reaching the device", () => {
-    // ARRANGE
-    const signTransactionMock = vi.fn();
-    const useCase = makeUseCase(signTransactionMock);
-
-    // ACT & ASSERT
-    expect(() => useCase.execute(1.5, transactionBody)).toThrow(
-      "Invalid Hedera key index",
-    );
-    expect(signTransactionMock).not.toHaveBeenCalled();
-  });
 });

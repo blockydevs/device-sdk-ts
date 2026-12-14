@@ -11,17 +11,16 @@ import {
 import { CommandErrorHelper } from "@ledgerhq/signer-utils";
 import { Maybe } from "purify-ts";
 
+import { HederaInvalidInputError } from "@api/model/HederaInvalidInputError";
 import { type Signature } from "@api/model/Signature";
 import {
   HEDERA_CLA,
   INS,
+  MAX_TRANSACTION_LENGTH,
   P1,
   P2_DEFAULT,
 } from "@internal/app-binder/command/utils/apduHeaderUtils";
-import {
-  buildApduOrThrow,
-  encodeKeyIndex,
-} from "@internal/app-binder/command/utils/apduUtils";
+import { encodeKeyIndex } from "@internal/app-binder/command/utils/apduUtils";
 
 import {
   HEDERA_APP_ERRORS,
@@ -55,17 +54,23 @@ export class SignTransactionCommand
   constructor(readonly args: SignTransactionCommandArgs) {}
 
   getApdu(): Apdu {
+    const { keyIndex, transactionBody } = this.args;
+    if (transactionBody.length > MAX_TRANSACTION_LENGTH) {
+      throw new HederaInvalidInputError(
+        "TRANSACTION_SIZE",
+        `Hedera transaction is ${transactionBody.length} bytes, the device accepts at most ${MAX_TRANSACTION_LENGTH}`,
+      );
+    }
     const signTransactionArgs: ApduBuilderArgs = {
       cla: HEDERA_CLA,
       ins: INS.SIGN_TRANSACTION,
       p1: P1.DEFAULT,
       p2: P2_DEFAULT,
     };
-    return buildApduOrThrow(
-      new ApduBuilder(signTransactionArgs)
-        .addBufferToData(encodeKeyIndex(this.args.keyIndex))
-        .addBufferToData(this.args.transactionBody),
-    );
+    return new ApduBuilder(signTransactionArgs)
+      .addBufferToData(encodeKeyIndex(keyIndex))
+      .addBufferToData(transactionBody)
+      .build();
   }
 
   parseResponse(

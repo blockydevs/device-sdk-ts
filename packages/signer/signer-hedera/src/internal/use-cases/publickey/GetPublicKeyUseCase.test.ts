@@ -43,14 +43,4 @@ describe("GetPublicKeyUseCase", () => {
       skipOpenApp: true,
     });
   });
-
-  it("should throw on an invalid key index without reaching the device", () => {
-    // ARRANGE
-    const getPublicKeyMock = vi.fn();
-    const useCase = makeUseCase(getPublicKeyMock);
-
-    // ACT & ASSERT
-    expect(() => useCase.execute(-1)).toThrow("Invalid Hedera key index");
-    expect(getPublicKeyMock).not.toHaveBeenCalled();
-  });
 });

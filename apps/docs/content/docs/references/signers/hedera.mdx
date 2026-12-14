@@ -192,7 +192,7 @@ Each method returns an [Observable](https://rxjs.dev/guide/observable) emitting 
 - **Pending**: The operation is in progress and may require user interaction.
 - **Stopped**: The operation was canceled or stopped.
 - **Completed**: The operation completed successfully, with results available.
-- **Error**: An error occurred.
+- **Error**: An error occurred. A key index that is not an unsigned 32-bit integer, or a transaction body over 251 bytes, is not sent to the device: the error is a `HederaInvalidInputError` with `reason` `KEY_INDEX` or `TRANSACTION_SIZE`.
 
 **Example Observable Subscription:**
 
